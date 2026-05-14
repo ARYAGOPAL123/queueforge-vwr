@@ -1,0 +1,26 @@
+timestamp,user_id,action,source,path,region,signal
+09:00:00,BOT_001,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:00,BOT_002,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:00,BOT_003,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:00,BOT_004,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:00,BOT_005,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:01,BOT_006,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:01,BOT_007,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:01,BOT_008,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:01,BOT_009,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:01,BOT_010,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:02,BOT_011,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:02,BOT_012,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:02,BOT_013,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:02,BOT_014,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:02,BOT_015,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:03,BOT_016,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:03,BOT_017,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:03,BOT_018,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:03,BOT_019,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:03,BOT_020,Request Access,unknown,/login,unknown,suspicious_burst
+09:00:10,HUMAN_021,Request Access,organic,/home,IN,normal
+09:00:20,HUMAN_022,Request Access,email,/pricing,IN,normal
+09:00:30,HUMAN_023,Request Access,direct,/checkout,US,normal
+09:00:40,HUMAN_024,Request Access,referral,/checkout,GB,normal
+09:00:50,HUMAN_025,Request Access,social,/limited-drop,SG,normal

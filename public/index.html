@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QueueForge VWR</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body data-page="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Virtual Waiting Room</p>
+        <h1>QueueForge VWR</h1>
+      </div>
+      <nav class="top-actions" aria-label="Primary">
+        <a class="ghost-link" href="/gate">Gateway</a>
+        <a class="ghost-link" href="/api/export/events.csv">Export CSV</a>
+        <button class="icon-button" id="refreshState" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">
+          <span aria-hidden="true">R</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="panel gateway-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Gateway Console</p>
+            <h2>Access request</h2>
+          </div>
+          <span class="status-pill" id="gatewayStatus">Ready</span>
+        </div>
+
+        <form class="request-form" id="accessForm">
+          <label for="userId">User ID</label>
+          <div class="input-row">
+            <input id="userId" name="userId" autocomplete="off" maxlength="80">
+            <button class="primary-button" type="submit">
+              <span aria-hidden="true">></span>
+              Enter
+            </button>
+          </div>
+        </form>
+
+        <div class="decision-box" id="decisionBox">
+          <span class="decision-kicker">Last decision</span>
+          <strong>No request yet</strong>
+        </div>
+      </section>
+
+      <section class="panel metric-grid" aria-label="System metrics">
+        <article class="metric">
+          <span>Active</span>
+          <strong id="activeCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Queued</span>
+          <strong id="queuedCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Capacity</span>
+          <strong id="capacityCount">10</strong>
+        </article>
+        <article class="metric">
+          <span>Admitted</span>
+          <strong id="admittedCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Prevented</span>
+          <strong id="preventedCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Peak Queue</span>
+          <strong id="peakQueueCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Max Wait</span>
+          <strong id="maxWaitCount">0m</strong>
+        </article>
+        <article class="metric">
+          <span>Pressure</span>
+          <strong id="pressureCount">Normal</strong>
+        </article>
+      </section>
+
+      <section class="panel command-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Demo Control</p>
+            <h2>Replay datasets</h2>
+          </div>
+          <span class="status-pill" id="demoStatus">Idle</span>
+        </div>
+        <div class="command-grid">
+          <button class="secondary-button" id="replaySample" type="button">
+            <span aria-hidden="true">S</span>
+            Sample surge
+          </button>
+          <button class="secondary-button" id="replayRealistic" type="button">
+            <span aria-hidden="true">L</span>
+            Realistic surge
+          </button>
+          <button class="secondary-button" id="replayFlash" type="button">
+            <span aria-hidden="true">F</span>
+            Flash sale
+          </button>
+          <button class="secondary-button" id="replayBot" type="button">
+            <span aria-hidden="true">B</span>
+            Bot spike
+          </button>
+          <button class="secondary-button danger" id="resetSystem" type="button">
+            <span aria-hidden="true">!</span>
+            Reset
+          </button>
+        </div>
+        <div class="ops-strip" id="opsStrip">
+          <span>Next queued: none</span>
+          <span>Slots open: 10</span>
+          <span>Rate: 2/min</span>
+          <span>Risk: 0</span>
+        </div>
+      </section>
+
+      <section class="panel intelligence-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Traffic Intelligence</p>
+            <h2>Source and region mix</h2>
+          </div>
+          <span class="status-pill" id="riskStatus">Risk 0</span>
+        </div>
+        <div class="mix-grid">
+          <div>
+            <h3>Sources</h3>
+            <div class="mix-list" id="sourceMix"></div>
+          </div>
+          <div>
+            <h3>Regions</h3>
+            <div class="mix-list" id="regionMix"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel capacity-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Live Site</p>
+            <h2>Capacity</h2>
+          </div>
+          <span class="status-pill" id="capacityStatus">0/10</span>
+        </div>
+        <div class="capacity-grid" id="capacityGrid" aria-label="Active user slots"></div>
+      </section>
+
+      <section class="panel queue-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">FIFO</p>
+            <h2>Waiting line</h2>
+          </div>
+          <span class="status-pill" id="queueStatus">0 waiting</span>
+        </div>
+        <ol class="queue-list" id="queueList"></ol>
+      </section>
+
+      <section class="panel audit-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Events</p>
+            <h2>Audit stream</h2>
+          </div>
+        </div>
+        <div class="audit-list" id="auditList"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Waiting Room - QueueForge VWR</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body data-page="wait">
+    <main class="wait-shell">
+      <section class="wait-panel">
+        <p class="eyebrow">Virtual Waiting Room</p>
+        <h1 id="waitTitle">You are in line</h1>
+        <div class="wait-number" id="waitPosition">#--</div>
+        <p class="wait-copy" id="waitMessage">You are number X in line. Estimated wait: Y minutes.</p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="waitProgress"></div>
+        </div>
+        <div class="wait-meta">
+          <span id="waitUser">User</span>
+          <span id="waitQueueLength">Queue</span>
+        </div>
+        <button class="secondary-button" id="leaveQueue" type="button">
+          <span aria-hidden="true">x</span>
+          Leave queue
+        </button>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
